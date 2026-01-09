@@ -226,10 +226,8 @@ page_names_to_funcs = {
     "DataFrame Demo": data_frame_demo
 }
 
-# this is an attempt to inject the RUM agent but it fails
-# - calling like this just strips the JS code
-# - trying to pass unsafe_allow_javascript=True fails with the message
-#   `TypeError: html() takes 2 positional arguments but 4 were given`
+# Get the server URL and confg from secrets
+serverUrl = st.secrets["rum"]["serverUrl"]
 st.html(
     """
     <p>RUM!!!!</p>
@@ -241,10 +239,9 @@ st.html(
         j.src = 'https://unpkg.com/@elastic/apm-rum/dist/bundles/elastic-apm-rum.umd.min.js'
         j.onload = function() {elasticApm.init(c)}
         t.parentNode.insertBefore(j, t)
-    })(document, 'script', {serviceName: 'streamlit-app', serverUrl: 'xxx'})
+    })(document, 'script', {serviceName: 'streamlit-app', serverUrl: '{}'})
     </script>
-    """
-    ,width="content"
+    """.format(serverUrl)
     ,unsafe_allow_javascript=True
 )
 demo_name = st.sidebar.selectbox("Choose a demo", page_names_to_funcs.keys())
