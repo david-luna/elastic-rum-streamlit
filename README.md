@@ -6,16 +6,17 @@ Elastic's RUM agent using [st.html](https://docs.streamlit.io/develop/api-refere
 
 ## Requirements
 
-In order to run this app you need [Docker](https://www.docker.com/) installed.
+In order to run this app you need:
 
-# Quick start
+- [Docker](https://www.docker.com/) installed
+- An Elastic stack with APM server available.
 
-To test this app just run the following commands
+## Quick start
 
-```sh
-# build an image with the application
-docker build -t streamlit-app .
+- Create a `.streamlit/secrets.toml` file. You can copy the example file placed in the same folder.
+- Set the `serverUrl` value to your APM server URL.
+- Open the terminal in the root folder and:
+  - run `docker build -t streamlit-app .` to build an image with the app
+  - run `docker run -p 8501:8501 streamlit-app ` to run the app.
 
-# start a container from the image
-docker run -p 8501:8501 streamlit-app 
-```
+You application will be available at http://0.0.0.0:8501

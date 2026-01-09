@@ -1,3 +1,4 @@
+from string import Template
 import streamlit as st
 
 def intro():
@@ -228,20 +229,19 @@ page_names_to_funcs = {
 
 # Get the server URL and confg from secrets
 serverUrl = st.secrets["rum"]["serverUrl"]
+htmlTemplate = Template("""
+<script>
+;(function(d, s, c) {
+    var j = d.createElement(s),
+    t = d.getElementsByTagName(s)[0]
+    j.src = 'https://unpkg.com/@elastic/apm-rum/dist/bundles/elastic-apm-rum.umd.min.js'
+    j.onload = function() {elasticApm.init(c)}
+    t.parentNode.insertBefore(j, t)
+})(document, 'script', {serviceName: 'streamlit-app', serverUrl: '$url'})
+</script>
+""")
 st.html(
-    """
-    <p>RUM!!!!</p>
-    <script>
-    ;(function(d, s, c) {
-        var j = d.createElement(s),
-        t = d.getElementsByTagName(s)[0]
-
-        j.src = 'https://unpkg.com/@elastic/apm-rum/dist/bundles/elastic-apm-rum.umd.min.js'
-        j.onload = function() {elasticApm.init(c)}
-        t.parentNode.insertBefore(j, t)
-    })(document, 'script', {serviceName: 'streamlit-app', serverUrl: '{}'})
-    </script>
-    """.format(serverUrl)
+    htmlTemplate.substitute({'url': serverUrl})
     ,unsafe_allow_javascript=True
 )
 demo_name = st.sidebar.selectbox("Choose a demo", page_names_to_funcs.keys())
