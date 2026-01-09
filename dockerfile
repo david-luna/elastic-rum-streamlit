@@ -5,13 +5,17 @@ WORKDIR /app
 
 RUN apt-get update && apt-get install -y \
     build-essential \
-    curl \
-    git \
+    gettext \
     && rm -rf /var/lib/apt/lists/*
 
 COPY . .
 
 RUN pip3 install -r requirements.txt
+
+# inject the RUM agent into the main html file
+ARG ELASTIC_APM_SERVER_URL
+ENV ELASTIC_APM_SERVER_URL=${ELASTIC_APM_SERVER_URL}
+RUN chmod +x /app/inject-rum-agent.sh && /app/inject-rum-agent.sh
 
 EXPOSE 8501
 
