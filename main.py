@@ -161,7 +161,6 @@ def plotting_demo():
     # rerun.
     st.button("Re-run")
 
-
 def data_frame_demo():
     import streamlit as st
     import pandas as pd
