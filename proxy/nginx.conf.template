@@ -4,7 +4,7 @@ map $$http_upgrade $$connection_upgrade {
 }
 
 upstream web_upstream {
-    server web:8501;
+    server app:8501;
 }
 
 server {
