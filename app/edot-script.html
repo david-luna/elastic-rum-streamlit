@@ -1,8 +1,10 @@
 <!-- Place these scripts in the HTML <head>, preferably before any other script -->
 <script src="https://unpkg.com/@elastic/opentelemetry-browser/build/elastic-otel-browser.min.js" crossorigin></script>
 <script>
+  const url = new URL(location.href);
+  url.pathname = '/collector/';
   startBrowserSdk({
-    serviceName: 'streamlit-fe',
-    otlpEndpoint: 'https://rum-deployment-e9f347.ingest.eu-west-1.aws.elastic-cloud.com',
+    serviceName: 'streamlit-js',
+    otlpEndpoint: url.href,
   });
 </script>

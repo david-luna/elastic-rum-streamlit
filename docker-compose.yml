@@ -21,10 +21,12 @@ services:
 
   proxy:
     build:
-      context: ./proxy
+      context: .
+      dockerfile: proxy/Dockerfile
       args:
         OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
         OTEL_EXPORTER_OTLP_API_KEY: ${OTEL_EXPORTER_OTLP_API_KEY:-}
+        INJECT_HEAD_FILE: app/edot-script.html
     ports:
       - "8080:80"
     depends_on:

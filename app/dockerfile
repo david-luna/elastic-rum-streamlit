@@ -24,7 +24,6 @@ ENV OTEL_EXPORTER_OTLP_HEADERS=${OTEL_EXPORTER_OTLP_HEADERS}
 RUN pip3 install -r requirements.txt
 RUN pip3 install elastic-opentelemetry
 RUN edot-bootstrap --action=install
-RUN chmod +x edot-inject.sh && ./edot-inject.sh
 
 EXPOSE 8501
 
